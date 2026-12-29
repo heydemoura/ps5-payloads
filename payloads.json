@@ -86,17 +86,17 @@
       "id": "ps5-memcard",
       "name": "PS5 Memcard",
       "filename": "ps5-memcard.elf",
-      "url": "https://github.com/heydemoura/ps5-memcard/releases/download/v0.4.3/ps5-memcard.elf",
+      "url": "https://github.com/heydemoura/ps5-memcard/releases/download/v0.5.0/ps5-memcard.elf",
       "description": "Keeps every PS5 and PS4 save mirrored on USB memory cards under /memcard and imports them into any profile from a web page",
-      "version": "v0.4.3",
-      "last_update": "2026-11-15",
+      "version": "v0.5.0",
+      "last_update": "2026-12-29",
       "category": "Utilities",
-      "checksum": "fd10b72099e42f8adcf364314750ae5bb851277bfd5aece9c9388eeeb74c12f7",
+      "checksum": "7670f2cca93b8416d2475cee0357ad8f612cf006e531e6690d020ebe48636b9b",
       "author": "heydemoura",
       "icon_key": "ps5-memcard",
       "details_url": "details/ps5-memcard.md",
       "source": "https://github.com/heydemoura/ps5-memcard",
-      "release_notes": "ps5-memcard keeps every save on the console (PS5 and PS4 titles, all profiles) copied to USB drives under `/memcard`, and brings any of them back into any profile from a web page.\n\n## Use\n\n1. Plug a USB drive (exFAT or FAT32) into the PS5.\n2. Send `ps5-memcard.elf` to the ELF loader on port 9021:\n\n   ```sh\n   nc -q0 <ps5-ip> 9021 < ps5-memcard.elf\n   ```\n\n3. Open `http://<ps5-ip>:8083/`, or use the **PS5 Memcard** shortcut the payload adds to the Media tab.\n\n## In this version\n\n- **Turning card icons in the PS5's own browser.** That browser has no WebGL, so the 3D cards always showed flat there. The page now plays frames of the same model, rendered ahead of time, at the same speed, with the card's name on its label. Other browsers still get the real 3D cards.\n\nTested on firmware 12.20 with one USB drive. Not yet tried on a console: a real game's save (the tests used a synthetic PS5 save), PS4 saves, and two drives at once. Save handling is built on [Garlic SaveMgr](https://github.com/earthonion/garlic-savemgr) by earthonion."
+      "release_notes": "ps5-memcard keeps every save on the console (PS5 and PS4 titles, all profiles) copied to USB drives under `/memcard`, and brings any of them back into any profile from a web page.\n\n## Use\n\n1. Plug a USB drive (exFAT or FAT32) into the PS5.\n2. Send `ps5-memcard.elf` to the ELF loader on port 9021:\n\n   ```sh\n   nc -q0 <ps5-ip> 9021 < ps5-memcard.elf\n   ```\n\n3. Open `http://<ps5-ip>:8083/`, or use the **PS5 Memcard** shortcut the payload adds to the Media tab.\n\n## In this version\n\n- **A new page.** One list, grouped by game and then by user. A switch on top shows the saves on the **Console** or the copies on the **Memory card**.\n- **A spinning CD while anything is copied.** Nothing can be pressed until it is done.\n- **Importing pauses automatic backup.** A copy that is already running finishes first, and backup goes back on afterwards. If it was off, it stays off.\n- **Automatic backup is on by default, and only goes from the console to the card.** A save goes from the card to the console only when you import it yourself.\n- **Several cards:** press the turning card to pick one, name it, or start using another drive.\n- **Slowly moving lines behind the page.** They stand still with \"reduce motion\" set and while something is copied.\n- Built with [PS5 Payload SDK v0.50](https://github.com/ps5-payload-dev/sdk/releases/tag/v0.50), which adds data for firmware 14.20 and 14.22.\n\n**This version has not been run on a console yet**, only against a simulated one. The previous version, [v0.4.3](https://github.com/heydemoura/ps5-memcard/releases/tag/v0.4.3), was tested on firmware 12.20 with one USB drive. Not yet tried on a console in any version: a real game's save (the tests used a synthetic PS5 save), PS4 saves, and two drives at once. Save handling is built on [Garlic SaveMgr](https://github.com/earthonion/garlic-savemgr) by earthonion."
     }
   ]
 }
