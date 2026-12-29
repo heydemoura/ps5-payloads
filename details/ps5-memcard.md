@@ -25,7 +25,7 @@ A memory card for the PS5. The payload watches every save on the console (PS5 an
 
 With no card connected, the first USB drive becomes one by itself. Any other drive is left alone until you press the turning card in the top bar and then **Use as card** next to the drive.
 
-v0.5.0 has not been run on a console yet; v0.4.3 was tested on firmware 12.20 with one USB drive. Not yet tried on a console in any version: a real game's save (the tests used a synthetic PS5 save), PS4 saves, and two drives at once. Importing the save of a game that is running is refused. See the [project README](https://github.com/heydemoura/ps5-memcard#readme) for the card layout, settings and API.
+v0.5.0 and v0.6.0 have not been run on a console yet; v0.4.3 was tested on firmware 12.20 with one USB drive. Not yet tried on a console in any version: a real game's save (the tests used a synthetic PS5 save), PS4 saves, and two drives at once. Importing the save of a game that is running is refused. See the [project README](https://github.com/heydemoura/ps5-memcard#readme) for the card layout, settings and API.
 
 Save handling is built on [Garlic SaveMgr](https://github.com/earthonion/garlic-savemgr) by earthonion.
 
