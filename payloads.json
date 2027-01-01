@@ -38,17 +38,17 @@
       "id": "ps5-hltb",
       "name": "PS5 HowLongToBeat",
       "filename": "hltb.elf",
-      "url": "https://github.com/heydemoura/ps5-hltb/releases/download/v0.3.0/hltb.elf",
+      "url": "https://github.com/heydemoura/ps5-hltb/releases/download/v0.3.1/hltb.elf",
       "description": "Native home-screen completion estimates for PS5 games with a persistent 30-day cache",
-      "version": "v0.3.0",
-      "last_update": "2026-12-30",
+      "version": "v0.3.1",
+      "last_update": "2026-12-31",
       "category": "Utilities",
-      "checksum": "42130381e5e9c82c2a924bf8b819810f9cd10c750b65d778b20951ff1ae30264",
+      "checksum": "3d5f09d8cb5fd0e5282398f4c2dc2c26f8203e5aebce62450ab1548b7c0c0252",
       "author": "heydemoura",
       "icon_key": "ps5-hltb",
       "details_url": "details/ps5-hltb.md",
       "source": "https://github.com/heydemoura/ps5-hltb",
-      "release_notes": "## Logo-artwork games, localized titles and background sync\n\nDownload **hltb.elf** and send it to elfldr. **hltb-query.elf** is an optional stdout query diagnostic. **SHA256SUMS** covers both files.\n\n- Show completion times for games whose Game Hub displays logo artwork instead of a text title.\n- Match localized and PSN concept names, using the console's `app.db` (read only), while still searching HowLongToBeat with the English title.\n- Fix searches for titles with punctuation, such as *Demon Slayer -Kimetsu no Yaiba- The Hinokami Chronicles 2*.\n- Pick up newly installed games without restarting ShellUI or rebooting.\n- Fetch times for the installed library when the payload loads, and refresh results older than 7 days in the background. Saved results still display for up to 30 days.\n\n`hltb.elf` now keeps a small background process running for this sync. It stops when annotations are disabled; load the payload again after a ShellUI restart or reboot to start it again.\n\n**Tested:** the contributor checked this version on a console with firmware **13.60**. Firmware **12.20** was tested with v0.2.0, but not yet with this version. No other firmware has been tested. The host ASan/UBSan test suites pass.\n\nEstimates depend on HowLongToBeat's unofficial website API and title matching. Restart ShellUI or reboot before loading this version over an older resident payload.\n\nThanks to Matheus Tavares for this contribution (#5).\n\n**Full changelog:** https://github.com/heydemoura/ps5-hltb/compare/v0.2.0...v0.3.0"
+      "release_notes": "## Completion times come back after rest mode\n\nDownload **hltb.elf** and send it to elfldr. **hltb-query.elf** is an optional stdout query diagnostic. **SHA256SUMS** covers both files.\n\n- Fix completion times disappearing after rest mode until the payload was loaded again. Rest mode restarts ShellUI; the background process now waits for the new ShellUI and installs itself again.\n- Stay off if annotations were disabled, and step aside if a newer `hltb.elf` was loaded.\n\nTimes return about 30 seconds after waking: the payload deliberately waits for ShellUI to finish starting. If a game is already highlighted at that moment, move to another game and back to show its times.\n\nAfter a full reboot, you still need to load the payload again.\n\n**Tested:** on firmwares **13.00**, **13.20**, **13.40** and **13.60**. The rest mode fix was checked on 13.60, with one rest and wake cycle and a game suspended. Firmware **12.20** was tested with v0.2.0, but not with this version. No other firmware has been tested. Recovery from a ShellUI crash outside rest mode has not been tested. The host ASan/UBSan test suites pass.\n\nEstimates depend on HowLongToBeat's unofficial website API and title matching. Restart ShellUI or reboot before loading this version over an older resident payload.\n\nThanks to Matheus Tavares for this fix (#8).\n\n**Full changelog:** https://github.com/heydemoura/ps5-hltb/compare/v0.3.0...v0.3.1"
     },
     {
       "id": "ps5-perf",
